@@ -494,7 +494,7 @@ func (vm *VM) Run(program *Program, env any) (_ any, err error) {
 
 		case OpPointer:
 			scope := vm.scope()
-			vm.push(scope.Array.Index(scope.Index).Interface())
+			vm.push(runtime.FetchArrayItem(scope.Array, scope.Index))
 
 		case OpThrow:
 			panic(vm.pop().(error))
